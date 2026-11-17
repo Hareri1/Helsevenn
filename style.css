@@ -1,0 +1,81 @@
+* {
+    box-sizing: border-box;
+    }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: arial, sans-serif;
+    color: #172126;
+    }
+
+.app {
+        width: min(430px, 100%);
+        min-height: 100vh;
+        margin:auto;
+        background: #f8faf9;
+        box-shadow: 0 0 25px rgba(0, 0, 0, .12);
+        position: relative;
+        padding-bottom: 75px;
+         }
+
+.toppbar {
+            background: #315b67;
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+             }
+
+ .brand {
+            font-size: 24px;
+            font-weight: 800;
+             }
+
+.subtitle {
+             font-size: 12px;
+             opacity: .85;
+                    }
+
+.icon-btn {
+             background: transparent;
+             border: 0;
+             font-size: 24px;
+             cursor: pointer;
+                        }
+
+main {
+             padding: 18px;
+      }
+
+ .screen {
+             display: none;
+           }
+
+ .screen.active {
+             display: block;
+          }
+
+  h1, h2, h3 {
+            margin-top: 0;
+           }
+
+h2 {
+             font-size: 24px;
+    }
+
+   p {
+          line-height: 1.45;
+        }
+
+ .hero {
+          background: linear-gradient(150deg, #dceced, #f4f7f5);
+          border-radius: 22px;
+         padding: 30px 20px;
+         text-align: center;
+          margin-bottom: 16px;
+        }
+
+.hero-icon {
+          font-size: 60px;

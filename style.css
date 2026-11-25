@@ -84,3 +84,63 @@ h2 {
 .hero h1 {
           font-size: 27px;
           }
+
+/* Kort */
+
+.info-card,
+.progress-card,
+.scan-box,
+.calender,
+.reminder-card,
+.succes-card,
+.chart-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 
+    0 3px 12px rgba(0,0,0,.08);
+
+    margin-bottom: 16px;
+    }
+
+/*knapper*/
+
+.primary,
+.secondary,
+.link-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    }
+
+.primary {
+    background: #4c9d91;
+    color: white;
+    font-weight: bold;
+    }
+
+.secondary {
+    background: #dbe8e7;
+    color: #173d42;
+    margin-top: 8px;
+    }
+
+.link-btn {
+    background: transparent;
+    color: #315b67;
+    }
+
+.big {
+    max-width: 220px;
+    }
+
+/*medisinliste*/
+
+.med-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+    }

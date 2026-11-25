@@ -15,7 +15,66 @@
         <div class="subtitle">vår helsevenn</div>
     </div>
 
-    <button class=""
+    <button class="icon-btn" onclick="showScreen('profile')">
+
+        
+    </button>
+</header>
+
+<main>
+    <section id="welcome" class="screen active">
+
+        <div class="hero">
+            <div class="hero-icon">dusen</div>
+             
+
+           <h1>velkommen til Helsevenn</h1>
+
+
+             <p>
+                få oversikt og trygghet med medisinene dine
+            </p>
+
+           <button class="primary big"
+             onclick="showScreen('profile')">
+             kom i gang
+
+           </button>
+
+        </div>
+
+        <div class="info-card">
+            <p>
+                her får du en enkel oversikt over medisinene dine, 
+                og kan få på minnelser når det er tid for å ta dem. 
+                du kan også se informasjon om hver medisin, og få tips om hvordan du kan ta dem på en trygg måte.
+            </p>
+
+        </div>
     
-</body>
-</html>
+    </section>
+
+
+    <!--Dagens oversikt-->
+    <section id="overview" class="screen">
+
+    <h2>Dagens oersikt - Morgen</h2>
+
+    <div class="todaylist" class="med.list"></div>
+
+    <div class="progress-card">
+        <div class="progress-title">
+            Hvor mange medisiner har du tatt i dag?
+        </div>
+
+        <div class="progressrow" id="weeekprogress"></div>
+
+        <p>
+            <button class="secondary"
+            onclick="showScreen('overview')">
+                se hele uken
+            </button>
+        </p>
+        
+
+        

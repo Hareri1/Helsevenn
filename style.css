@@ -144,3 +144,987 @@ h2 {
     gap: 10px;
     margin-bottom: 16px;
     }
+    
+.med-row {
+    background: white;
+    border-radius: 12px;
+    padding: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow:
+    0 2px 8px rgba(0,0,0,.07);
+    }
+
+.checkmark {
+    color: #238b55;
+    font-size: 20px;
+    }
+
+/*progress*/
+
+.progress-title {
+    font-weight: bold;
+    }
+
+.progress-row {
+    display: flex;
+    gap: 8px;
+    align-items: end;
+    height: 55px;
+    margin-top: 12px;
+    }
+
+.progress-bar {
+    flex: 1;
+    border-radius: 7px 7px 2px 2px;
+    background: #75b7ac;
+    }
+
+.progress-bar:nth-child(6),
+.progress-bar:nth-child(7) {
+    background: #7898a8;
+    }
+
+/* To knapper */
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    }
+
+/* Skanning */
+
+.scan-box {
+    text-align: center;
+    background: #f1f3f3;
+    }
+
+.scan-icon {
+    font-size: 50px;
+    }
+
+#scanstatus {
+    display: block;
+    margin-top: 10px;
+    color: #26855d;
+    font-weight: bold;
+    }
+
+/* Skjema */
+
+.form-label,
+.feedback label {
+
+    display: block;
+    margin-bottom: 14px;
+    font-weight: bold;
+    }
+
+input,
+select,
+textarea {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    border: 1px solid #c8d1d2;
+    border-radius: 10px;
+    font: inherit;
+    }
+
+/* Kalender */
+
+.calender-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+
+.calender-head button {
+    border: 0;
+    background: transparent;
+    font-size: 28px;
+     }
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-top: 15px;
+    color: #68777a;
+    }
+
+/* Tidspunkt */
+
+.time-options {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 8px;
+    }
+
+* {
+
+    box-sizing: border-box;
+
+}
+ 
+body {
+
+    margin: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #e9eef1;
+
+    color: #172126;
+
+}
+ 
+.app {
+
+    width: min(430px, 100%);
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    background: #f8faf9;
+
+    box-shadow: 0 0 25px rgba(0,0,0,.12);
+
+    position: relative;
+
+    padding-bottom: 75px;
+
+}
+ 
+.topbar {
+
+    background: #315b67;
+
+    color: white;
+
+    padding: 16px 20px;
+ 
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+ 
+.brand {
+
+    font-size: 24px;
+
+    font-weight: 800;
+
+}
+ 
+.subtitle {
+
+    font-size: 12px;
+
+    opacity: .85;
+
+}
+ 
+.icon-btn {
+
+    background: transparent;
+
+    border: 0;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+}
+ 
+main {
+
+    padding: 18px;
+
+}
+ 
+.screen {
+
+    display: none;
+
+}
+ 
+.screen.active {
+
+    display: block;
+
+}
+ 
+h1,
+
+h2,
+
+h3 {
+
+    margin-top: 0;
+
+}
+ 
+h2 {
+
+    font-size: 24px;
+
+}
+ 
+p {
+
+    line-height: 1.45;
+
+}
+ 
+ 
+/* Forside */
+ 
+.hero {
+
+    background: linear-gradient(
+
+        150deg,
+
+        #dceced,
+
+        #f4f7f5
+
+    );
+ 
+    border-radius: 22px;
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    margin-bottom: 16px;
+
+}
+ 
+.hero-icon {
+
+    font-size: 60px;
+
+}
+ 
+.hero h1 {
+
+    font-size: 27px;
+
+}
+ 
+ 
+/* Kort */
+ 
+.info-card,
+
+.progress-card,
+
+.scan-box,
+
+.calendar,
+
+.reminder-card,
+
+.success-card,
+
+.chart-card {
+ 
+    background: white;
+ 
+    border-radius: 16px;
+ 
+    padding: 18px;
+ 
+    box-shadow:
+
+        0 3px 12px rgba(0,0,0,.08);
+ 
+    margin-bottom: 16px;
+
+}
+ 
+ 
+/* Knapper */
+ 
+.primary,
+
+.secondary,
+
+.link-btn {
+ 
+    width: 100%;
+ 
+    border: 0;
+ 
+    border-radius: 12px;
+ 
+    padding: 13px 16px;
+ 
+    font-size: 16px;
+ 
+    cursor: pointer;
+
+}
+ 
+.primary {
+ 
+    background: #4c9d91;
+ 
+    color: white;
+ 
+    font-weight: bold;
+
+}
+ 
+.secondary {
+ 
+    background: #dbe8e7;
+ 
+    color: #173d42;
+ 
+    margin-top: 8px;
+
+}
+ 
+.link-btn {
+ 
+    background: transparent;
+ 
+    color: #315b67;
+
+}
+ 
+.big {
+
+    max-width: 220px;
+
+}
+ 
+ 
+/* Medisinliste */
+ 
+.med-list {
+ 
+    display: grid;
+ 
+    gap: 10px;
+ 
+    margin-bottom: 16px;
+
+}
+ 
+.med-row {
+ 
+    background: white;
+ 
+    border-radius: 12px;
+ 
+    padding: 13px;
+ 
+    display: flex;
+ 
+    justify-content: space-between;
+ 
+    align-items: center;
+ 
+    box-shadow:
+
+        0 2px 8px rgba(0,0,0,.07);
+
+}
+ 
+.checkmark {
+ 
+    color: #238b55;
+ 
+    font-size: 20px;
+
+}
+ 
+ 
+/* Progress */
+ 
+.progress-title {
+
+    font-weight: bold;
+
+}
+ 
+.progress-row {
+ 
+    display: flex;
+ 
+    gap: 8px;
+ 
+    align-items: end;
+ 
+    height: 55px;
+ 
+    margin-top: 12px;
+
+}
+ 
+.progress-bar {
+ 
+    flex: 1;
+ 
+    border-radius: 7px 7px 2px 2px;
+ 
+    background: #75b7ac;
+
+}
+ 
+.progress-bar:nth-child(6),
+
+.progress-bar:nth-child(7) {
+ 
+    background: #7898a8;
+
+}
+ 
+ 
+/* To knapper */
+ 
+.button-grid {
+ 
+    display: grid;
+ 
+    grid-template-columns: 1fr 1fr;
+ 
+    gap: 10px;
+
+}
+ 
+ 
+/* Skanning */
+ 
+.scan-box {
+ 
+    text-align: center;
+ 
+    background: #f1f3f3;
+
+}
+ 
+.scan-icon {
+
+    font-size: 50px;
+
+}
+ 
+#scanStatus {
+ 
+    display: block;
+ 
+    margin-top: 10px;
+ 
+    color: #26855d;
+ 
+    font-weight: bold;
+
+}
+ 
+ 
+/* Skjema */
+ 
+.form label,
+
+.feedback label {
+ 
+    display: block;
+ 
+    margin-bottom: 14px;
+ 
+    font-weight: bold;
+
+}
+ 
+input,
+
+select,
+
+textarea {
+ 
+    width: 100%;
+ 
+    margin-top: 6px;
+ 
+    padding: 12px;
+ 
+    border: 1px solid #c8d1d2;
+ 
+    border-radius: 10px;
+ 
+    font: inherit;
+
+}
+ 
+ 
+/* Kalender */
+ 
+.calendar-head {
+ 
+    display: flex;
+ 
+    justify-content: space-between;
+ 
+    align-items: center;
+
+}
+ 
+.calendar-head button {
+ 
+    border: 0;
+ 
+    background: transparent;
+ 
+    font-size: 28px;
+
+}
+ 
+.days {
+ 
+    display: grid;
+ 
+    grid-template-columns:
+
+        repeat(7,1fr);
+ 
+    text-align: center;
+ 
+    margin-top: 15px;
+ 
+    color: #68777a;
+
+}
+ 
+ 
+/* Tidspunkt */
+ 
+.time-options {
+ 
+    display: grid;
+ 
+    grid-template-columns:
+
+        repeat(3,1fr);
+ 
+    gap: 8px;
+
+}
+ 
+.time-options button {
+ 
+    border: 1px solid #d0d8d8;
+ 
+    background: white;
+ 
+    border-radius: 12px;
+ 
+    padding: 13px 5px;
+ 
+    cursor: pointer;
+
+}
+ 
+.time-options button.selected {
+ 
+    outline: 3px solid #4c9d91;
+ 
+    background: #e5f3f0;
+
+}
+ 
+.time-options small {
+ 
+    display: block;
+ 
+    margin-top: 5px;
+ 
+    color: #657477;
+
+}
+ 
+.selected-time {
+ 
+    font-weight: bold;
+ 
+    text-align: center;
+
+}
+ 
+ 
+/* Varsel */
+ 
+.reminder-card,
+
+.success-card {
+ 
+    text-align: center;
+ 
+    padding: 28px 20px;
+
+}
+ 
+.bell {
+
+    font-size: 65px;
+
+}
+ 
+.check {
+ 
+    width: 70px;
+ 
+    height: 70px;
+ 
+    border-radius: 50%;
+ 
+    background: #d8f0dd;
+ 
+    color: #26904e;
+ 
+    font-size: 50px;
+ 
+    line-height: 70px;
+ 
+    margin: auto;
+
+}
+ 
+.smile {
+ 
+    font-size: 65px;
+ 
+    margin: 20px;
+
+}
+ 
+#confirmedMeds {
+ 
+    text-align: left;
+
+}
+ 
+.confirmed-item {
+ 
+    padding: 8px 0;
+ 
+    border-bottom:
+
+        1px solid #e1e7e6;
+
+}
+ 
+.confirmed-item span {
+ 
+    color: #249454;
+ 
+    float: right;
+
+}
+ 
+ 
+/* Logg */
+ 
+.week-grid {
+ 
+    display: grid;
+ 
+    grid-template-columns:
+
+        repeat(7,1fr);
+ 
+    gap: 4px;
+ 
+    margin-bottom: 15px;
+
+}
+ 
+.week-day {
+ 
+    text-align: center;
+ 
+    padding: 8px 2px;
+ 
+    border-radius: 8px;
+ 
+    background: #e8efef;
+ 
+    font-size: 12px;
+
+}
+ 
+.week-day.done {
+ 
+    background: #d7efdf;
+ 
+    color: #217747;
+
+}
+ 
+.bars {
+ 
+    height: 140px;
+ 
+    display: flex;
+ 
+    align-items: end;
+ 
+    gap: 10px;
+
+}
+ 
+.bars i {
+ 
+    flex: 1;
+ 
+    background: #6da99e;
+ 
+    border-radius:
+
+        5px 5px 0 0;
+ 
+    min-height: 10px;
+
+}
+ 
+.chart-labels {
+ 
+    display: flex;
+ 
+    justify-content:
+
+        space-around;
+ 
+    font-size: 11px;
+ 
+    margin-top: 7px;
+
+}
+ 
+.missed-list {
+ 
+    background: white;
+ 
+    border-radius: 14px;
+ 
+    padding: 12px;
+
+}
+ 
+.missed {
+ 
+    padding: 8px 0;
+ 
+    color: #9a4b4b;
+ 
+    border-bottom:
+
+        1px solid #eee;
+
+}
+ 
+ 
+/* Pårørende */
+ 
+.people {
+ 
+    display: flex;
+ 
+    justify-content: center;
+ 
+    align-items: center;
+ 
+    margin: 35px 0;
+
+}
+ 
+.person {
+ 
+    width: 70px;
+ 
+    height: 70px;
+ 
+    border-radius: 50%;
+ 
+    background: #dfe8e8;
+ 
+    display: grid;
+ 
+    place-items: center;
+ 
+    font-size: 40px;
+
+}
+ 
+.line {
+ 
+    width: 80px;
+ 
+    height: 3px;
+ 
+    background: #6c9c9b;
+
+}
+ 
+.switch-row {
+ 
+    display: flex;
+ 
+    align-items: center;
+ 
+    justify-content: space-between;
+ 
+    padding: 14px 0;
+ 
+    border-bottom:
+
+        1px solid #ddd;
+
+}
+ 
+.switch-row input {
+ 
+    display: none;
+
+}
+ 
+.switch {
+ 
+    width: 46px;
+ 
+    height: 26px;
+ 
+    border-radius: 20px;
+ 
+    background: #adb8ba;
+ 
+    position: relative;
+
+}
+ 
+.switch:after {
+ 
+    content: "";
+ 
+    width: 20px;
+ 
+    height: 20px;
+ 
+    border-radius: 50%;
+ 
+    background: white;
+ 
+    position: absolute;
+ 
+    top: 3px;
+ 
+    left: 3px;
+ 
+    transition: .2s;
+
+}
+ 
+.switch-row input:checked + .switch {
+ 
+    background: #4c9d91;
+
+}
+ 
+.switch-row input:checked + .switch:after {
+ 
+    left: 23px;
+
+}
+ 
+ 
+/* Profil */
+ 
+.profile-avatar {
+ 
+    font-size: 65px;
+ 
+    text-align: center;
+ 
+    margin-bottom: 10px;
+
+}
+ 
+.feedback {
+ 
+    margin-top: 20px;
+ 
+    background: white;
+ 
+    border-radius: 14px;
+ 
+    padding: 16px;
+
+}
+ 
+ 
+/* Meny */
+ 
+.bottom-nav {
+ 
+    position: fixed;
+ 
+    bottom: 0;
+ 
+    left: 50%;
+ 
+    transform: translateX(-50%);
+ 
+    width: min(430px,100%);
+ 
+    background: white;
+ 
+    border-top:
+
+        1px solid #d6dddd;
+ 
+    display: grid;
+ 
+    grid-template-columns:
+
+        repeat(5,1fr);
+ 
+    z-index: 10;
+
+}
+ 
+.bottom-nav button {
+ 
+    border: 0;
+ 
+    background: white;
+ 
+    padding: 8px 2px;
+ 
+    cursor: pointer;
+ 
+    color: #38565c;
+ 
+    font-size: 19px;
+
+}
+ 
+.bottom-nav span {
+ 
+    display: block;
+ 
+    font-size: 10px;
+ 
+    margin-top: 3px;
+
+}
+ 

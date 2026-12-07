@@ -9,7 +9,7 @@
 <body>
 <div class="app">
 
-<header class="tobar">
+<header class="topbar">
     <div>
         <div class="brand">helsevenn</div>
         <div class="subtitle">vår helsevenn</div>
@@ -60,17 +60,17 @@
 
     <h2>Dagens oersikt - Morgen</h2>
 
-    <div class="todaylist" class="med.list"></div>
+    <div id="todayList" class="med-list"></div>
 
     <div class="progress-card">
         <div class="progress-title">
             Hvor mange medisiner har du tatt i dag?
         </div>
 
-        <div class="progressrow" id="weeekprogress"></div>
+        <div class="progress-row" id="weekProgress"></div>
 
         <p>
-            <strong id="weekpercent">0%</strong>
+            <strong id="weekPercent">0%</strong>
             tatt medisiner idag
         
         </p>
@@ -92,7 +92,7 @@
     </section>
 
 
-    <legg til medisin-->
+    <!-- Legg til medisin -->
     <section id="add" class="screen">
         <h2>legg til medisin</h2>
 
@@ -133,17 +133,17 @@
 
                 form:
                 <select id="medFormType">
-                        <option>Tablett</option>
-                        <option>Kapsel</option>
-                        <option>Dråper</option>
-                        <option>Inhalator</option>
-                        <option>Annet</option>
+              <option>Tablett</option>
+              <option>Kapsel</option>                <option>Dråper</option>
+             <option>Inhalator</option>
+             <option>Annet</option>
                 </select>
             </label>
-            
-            <button class="primary"type="submit">
-                lagre medisin
+            <button class="primary" type="submit">
+            Lagre medisin
             </button>
+```[        cite: 3]
+             
          </form>
     </section>
 
@@ -208,7 +208,7 @@
 
             </div>
 
-
+            </div>
             <p id="selectedTime" class="selected-time">
                 Velg en fast tid.
             </p>
@@ -498,7 +498,7 @@
 </div>
 
 
-<script src="app.js"></script>
+<script src="helsevenn.js"></script>
 
 </body>
 </html>

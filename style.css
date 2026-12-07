@@ -5,7 +5,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: arial, sans-serif;
+    background: #e9eef1;
     color: #172126;
     }
 
@@ -256,7 +256,6 @@ textarea {
     }
 
 /* Tidspunkt */
-
 .time-options {
     display: grid;
     grid-template-columns: repeat(3,1fr);

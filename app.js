@@ -329,7 +329,10 @@ function saveSchedule() {
 
     if (state.meds.length) {
 
-        state.meds[0].time =
+        const targetMed = state.meds.find(med => !med.taken) || state.meds[0];
+    if (targetMed) {
+        targetMed.time = state.selectedTime.time;
+    }
             state.selectedTime.time;
 
     }
@@ -351,7 +354,10 @@ function takeMedicine() {
 
     if (state.meds.length) {
 
-        state.meds[0].taken =
+        const nextMed = state.meds.find(med => !med.taken) || state.meds[0];
+    if (nextMed) {
+        nextMed.taken = true;
+    }
             true;
 
     }

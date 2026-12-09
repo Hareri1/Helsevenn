@@ -62,4 +62,3 @@ Dette er en prototype. Senere kan vi utvikle løsningen videre med:
 -Database
 -Deling av informasjon med lege eller pårørende
 -Flere innstillinger for brukeren
-'

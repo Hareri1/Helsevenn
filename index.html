@@ -1,23 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>helsevenn</title>
+    <title>HELLSEVENN</title>
     <link rel="stylesheet" href="style.css">
+    
+
 </head>
 <body>
 <div class="app">
 
 <header class="topbar">
     <div>
-        <div class="brand">helsevenn</div>
-        <div class="subtitle">vår helsevenn</div>
+        <div class="brand">HELSEVENN</div>
+        <div class="subtitle">Vår helsevenn</div>
     </div>
 
     <button class="icon-btn" onclick="showScreen('profile')">
 
-        
+         👤
     </button>
 </header>
 
@@ -25,19 +27,19 @@
     <section id="welcome" class="screen active">
 
         <div class="hero">
-            <div class="hero-icon">dusen</div>
+            <div class="hero-icon">🫀</div>
              
 
-           <h1>velkommen til Helsevenn</h1>
+           <h1>Velkommen til Helsevenn</h1>
 
 
              <p>
-                få oversikt og trygghet med medisinene dine
+                Få oversikt og trygghet med medisinene dine
             </p>
 
            <button class="primary big"
              onclick="showScreen('profile')">
-             kom i gang
+             Kom i gang
 
            </button>
 
@@ -45,7 +47,7 @@
 
         <div class="info-card">
             <p>
-                her får du en enkel oversikt over medisinene dine, 
+                Her får du en enkel oversikt over medisinene dine, 
                 og kan få på minnelser når det er tid for å ta dem. 
                 du kan også se informasjon om hver medisin, og få tips om hvordan du kan ta dem på en trygg måte.
             </p>
@@ -67,7 +69,7 @@
             Hvor mange medisiner har du tatt i dag?
         </div>
 
-        <div class="progress-row" id="weekProgress"></div>
+        <div class="progressrow" id="weeekprogress"></div>
 
         <p>
             <strong id="weekPercent">0%</strong>
@@ -148,78 +150,64 @@
     </section>
 
 
-    <!-- Tidsplan -->
-        <section id="schedule" class="screen">
+   <!-- Tidsplan -->
+<section id="schedule" class="screen">
 
-            <h2>Sette tidsplan for medisin</h2>
+    <h2>Sette tidsplan for medisin</h2>
 
-            <div class="calendar">
+    <div class="calendar">
 
-                <div class="calendar-head">
+        <div class="calendar-head">
 
-                    <button onclick="changeDay(-1)">
-                        ‹
-                    </button>
+            <button onclick="changeDay(-1)">‹</button>
 
-                    <strong id="calendarDay">
-                        I dag
-                    </strong>
+            <strong id="calendarDay">I dag</strong>
 
-                    <button onclick="changeDay(1)">
-                        ›
-                    </button>
+            <button onclick="changeDay(1)">›</button>
 
-                </div>
-                <div class="days">
+        </div>
 
-                    <span>Mo</span>
-                    <span>Ti</span>
-                    <span>On</span>
-                    <span>To</span>
-                    <span>Fr</span>
-                    <span>Sa</span>
-                    <span>So</span>
+        <div class="days">
+            <span>Mo</span>
+            <span>Ti</span>
+            <span>On</span>
+            <span>To</span>
+            <span>Fr</span>
+            <span>Sa</span>
+            <span>So</span>
+        </div>
 
-                </div>
-                <div class="time-options">
+        <div class="time-options">
 
-                <button onclick="selectTime(this, 'Morgen', '08:00')">
-                    
-                    <br>
-                    <strong>Morgen</strong>
-                    <small>08:00</small>
-                </button>
+            <button onclick="selectTime(this, 'Morgen', '08:00')">
+                <strong>Morgen</strong>
+                <small>08:00</small>
+            </button>
 
+            <button onclick="selectTime(this, 'Ettermiddag', '13:00')">
+                <strong>Ettermiddag</strong>
+                <small>13:00</small>
+            </button>
 
-                <button onclick="selectTime(this, 'Ettermiddag', '13:00')">
-                    
-                    <br>
-                    <strong>Ettermiddag</strong>
-                    <small>13:00</small>
-                </button>
-
-
-                <button onclick="selectTime(this, 'Kveld', '20:00')">
-                    
-                    <br>
-                    <strong>Kveld</strong>
-                    <small>20:00</small>
-                </button>
+            <button onclick="selectTime(this, 'Kveld', '20:00')">
+                <strong>Kveld</strong>
+                <small>20:00</small>
+            </button>
 
             </div>
 
-            </div>
+
             <p id="selectedTime" class="selected-time">
                 Velg en fast tid.
             </p>
 
+        <button class="primary" onclick="saveSchedule()">
+            Lagre tidsplan
+        </button>
 
-            <button class="primary"
-                onclick="saveSchedule()">
-                Lagre tidsplan
-            </button>
+    </div>
 
-        </section>
+</section>
 
 
         <!-- Varsel -->

@@ -3,490 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HELLSEVENN</title>
+    <title>Helsevenn</title>
     <link rel="stylesheet" href="style.css">
-    
-
+    <script src="app.js" defer></script>
 </head>
 <body>
 <div class="app">
-
-<header class="topbar">
-    <div>
-        <div class="brand">HELSEVENN</div>
-        <div class="subtitle">Vår helsevenn</div>
-    </div>
-
-    <button class="icon-btn" onclick="showScreen('profile')">
-
-         👤
-    </button>
-</header>
-
-<main>
-    <section id="welcome" class="screen active">
-
-        <div class="hero">
-            <div class="hero-icon">🫀</div>
-             
-
-           <h1>Velkommen til Helsevenn</h1>
-
-
-             <p>
-                Få oversikt og trygghet med medisinene dine
-            </p>
-
-           <button class="primary big"
-             onclick="showScreen('profile')">
-             Kom i gang
-
-           </button>
-
+    <header class="topbar">
+        <div>
+            <div class="brand">HELSEVENN</div>
+            <div class="subtitle">Vår helsevenn</div>
         </div>
+        <button class="icon-btn" type="button" aria-label="Åpne profil" onclick="showScreen('profile')">👤</button>
+    </header>
 
-        <div class="info-card">
-            <p>
-                Her får du en enkel oversikt over medisinene dine, 
-                og kan få på minnelser når det er tid for å ta dem. 
-                du kan også se informasjon om hver medisin, og få tips om hvordan du kan ta dem på en trygg måte.
-            </p>
-
-        </div>
-    
-    </section>
-
-
-    <!--Dagens oversikt-->
-    <section id="overview" class="screen">
-
-    <h2>Dagens oersikt - Morgen</h2>
-
-    <div id="todayList" class="med-list"></div>
-
-    <div class="progress-card">
-        <div class="progress-title">
-            Hvor mange medisiner har du tatt i dag?
-        </div>
-
-        <div class="progressrow" id="weeekprogress"></div>
-
-        <p>
-            <strong id="weekPercent">0%</strong>
-            tatt medisiner idag
-        
-        </p>
-        
-    </div>
-
-    <div class="button-grid">
-        <button class="secondary"
-            onclick="showScreen('add')">
-            legg til medisin
-        </button>
-        <button class="secondary"
-            onclick="showScreen('schedule')">
-            sett opp påminnelser
-        </button>
-    </div>
-        
-
-    </section>
-
-
-    <!-- Legg til medisin -->
-    <section id="add" class="screen">
-        <h2>legg til medisin</h2>
-
-         <div class="scan-box">
-
-             <div class="scan-icon"></div>
-
-             <p>
-                skann flasken elller skriv inn manualt.
-             </p>
-             <button class="secondary"
-                onclick="simulateScan()">
-                skann med kamera
-            </button>
-
-            <span id="scanStatus"></span>
-
-         </div>
-
-         
-
-        <form id="medForm" class="form">
-            <label>
-                navn på medisin:
-            <input id="medName"
-                required
-                placeholder="F.eks paracetamol">
-            </label>
-            <label>
-                    Dosering
-
-                    <input
-                        id="medDose"
-                        required
-                        placeholder="F.eks. 500 mg">
-            </label>
-            <label>
-
-                form:
-                <select id="medFormType">
-              <option>Tablett</option>
-              <option>Kapsel</option>                <option>Dråper</option>
-             <option>Inhalator</option>
-             <option>Annet</option>
-                </select>
-            </label>
-            <button class="primary" type="submit">
-            Lagre medisin
-            </button>
-```[        cite: 3]
-             
-         </form>
-    </section>
-
-
-   <!-- Tidsplan -->
-<section id="schedule" class="screen">
-
-    <h2>Sette tidsplan for medisin</h2>
-
-    <div class="calendar">
-
-        <div class="calendar-head">
-
-            <button onclick="changeDay(-1)">‹</button>
-
-            <strong id="calendarDay">I dag</strong>
-
-            <button onclick="changeDay(1)">›</button>
-
-        </div>
-
-        <div class="days">
-            <span>Mo</span>
-            <span>Ti</span>
-            <span>On</span>
-            <span>To</span>
-            <span>Fr</span>
-            <span>Sa</span>
-            <span>So</span>
-        </div>
-
-        <div class="time-options">
-
-            <button onclick="selectTime(this, 'Morgen', '08:00')">
-                <strong>Morgen</strong>
-                <small>08:00</small>
-            </button>
-
-            <button onclick="selectTime(this, 'Ettermiddag', '13:00')">
-                <strong>Ettermiddag</strong>
-                <small>13:00</small>
-            </button>
-
-            <button onclick="selectTime(this, 'Kveld', '20:00')">
-                <strong>Kveld</strong>
-                <small>20:00</small>
-            </button>
-
+    <main>
+        <section id="welcome" class="screen active">
+            <div class="hero">
+                <div class="hero-icon">🫀</div>
+                <h1>Velkommen til Helsevenn</h1>
+                <p>Få oversikt og trygghet med medisinene dine.</p>
+                <button class="primary big" type="button" onclick="showScreen('overview')">Kom i gang</button>
             </div>
-
-
-            <p id="selectedTime" class="selected-time">
-                Velg en fast tid.
-            </p>
-
-        <button class="primary" onclick="saveSchedule()">
-            Lagre tidsplan
-        </button>
-
-    </div>
-
-</section>
-
-
-        <!-- Varsel -->
-        <section id="reminder" class="screen">
-
-            <div class="reminder-card">
-
-                <div class="bell">
-                    🔔
-                </div>
-
-                <h2>Medisin-varsel</h2>
-
-                <p id="reminderText">
-                    Det er tid for medisinen din.
-                </p>
-
-                <button class="primary"
-                    onclick="takeMedicine()">
-                    Tatt
-                </button>
-
-                <button class="secondary"
-                    onclick="skipMedicine()">
-                    Utsett
-                </button>
-
-                <button class="link-btn"
-                    onclick="showScreen('overview')">
-                    Mer info
-                </button>
-
+            <div class="info-card">
+                <p>Her får du en enkel oversikt over medisinene dine og påminnelser når det er tid for å ta dem. Du kan også se informasjon om medisinene dine.</p>
             </div>
-
         </section>
 
-
-        <!-- Bekreftelse -->
-        <section id="confirmation" class="screen">
-
-            <div class="success-card">
-
-                <div class="check">
-                    ✓
-                </div>
-
-                <h2>
-                    Bekreftelse - Doser Tatt
-                </h2>
-
-                <div id="confirmedMeds"></div>
-
-                <div class="smile">
-                    
-                </div>
-
-                <h3>
-                    Supert! Du har tatt alle dagens medisiner.
-                </h3>
-
-                <button class="primary"
-                    onclick="showScreen('log')">
-                    Se logg
-                </button>
-
+        <section id="overview" class="screen">
+            <h2>Dagens oversikt – Morgen</h2>
+            <div id="todayList" class="med-list"></div>
+            <div class="progress-card">
+                <div class="progress-title">Hvor mange medisiner har du tatt i dag?</div>
+                <div class="progress-row" id="weekProgress" aria-label="Fremdrift"></div>
+                <p><strong id="weekPercent">0%</strong> av medisinene er registrert som tatt i dag.</p>
             </div>
-
+            <div class="button-grid">
+                <button class="secondary" type="button" onclick="showScreen('add')">Legg til medisin</button>
+                <button class="secondary" type="button" onclick="showScreen('schedule')">Sett opp påminnelser</button>
+            </div>
         </section>
 
-
-        <!-- Medisinlogg -->
-        <section id="log" class="screen">
-
-            <h2>Min Medisin-Logg</h2>
-
-            <div
-                class="week-grid"
-                id="weekGrid">
+        <section id="add" class="screen">
+            <h2>Legg til medisin</h2>
+            <div class="scan-box">
+                <div class="scan-icon">📷</div>
+                <p>Skann flasken eller skriv inn informasjonen manuelt.</p>
+                <button class="secondary" type="button" onclick="simulateScan()">Skann med kamera</button>
+                <span id="scanStatus" role="status"></span>
             </div>
-
-
-            <div class="chart-card">
-
-                <div class="bars">
-
-                    <i style="height:45%"></i>
-                    <i style="height:70%"></i>
-                    <i style="height:55%"></i>
-                    <i style="height:80%"></i>
-                    <i style="height:92%"></i>
-                    <i style="height:85%"></i>
-                    <i style="height:96%"></i>
-
-                </div>
-
-
-                <div class="chart-labels">
-
-                    <span>Mo</span>
-                    <span>Ti</span>
-                    <span>On</span>
-                    <span>To</span>
-                    <span>Fr</span>
-                    <span>Sa</span>
-                    <span>So</span>
-
-                </div>
-
-            </div>
-
-
-            <div
-                id="missedList"
-                class="missed-list">
-            </div>
-
-        </section>
-
-
-        <!-- Pårørende -->
-        <section id="relatives" class="screen">
-
-            <h2>Del med pårørende.</h2>
-
-
-            <div class="people">
-
-                <div class="person">
-                    
-                </div>
-
-                <div class="line"></div>
-
-                <div class="person">
-                
-                </div>
-
-            </div>
-
-
-            <label class="switch-row">
-
-                Vis medisin-logg
-
-                <input
-                    type="checkbox"
-                    checked>
-
-                <span class="switch"></span>
-
-            </label>
-
-
-            <label class="switch-row">
-
-                Få varsler
-
-                <input type="checkbox">
-
-                <span class="switch"></span>
-
-            </label>
-
-
-            <p>
-                Gi dine kjære trygghet.
-            </p>
-
-
-            <button class="primary"
-                onclick="alert('Kontakt er lagt til!')">
-
-                Legg til kontakt
-
-            </button>
-
-        </section>
-
-
-        <!-- Profil -->
-        <section id="profile" class="screen">
-
-            <h2>Profil & Tilbakemelding</h2>
-
-
-            <div class="profile-avatar">
-                
-            </div>
-
-
-            <label>
-
-                Ditt navn
-
-                <input
-                    id="userName"
-                    placeholder="Skriv navnet ditt">
-
-            </label>
-
-
-            <div class="feedback">
-
-                <p>
-                    Var det vanskelig i dag?
-                </p>
-
-                                                                                                                       
-                <button onclick="feedback('Ja')">
-                    Ja
-                </button>
-
-
-                <button onclick="feedback('Nei')">
-                    Nei
-                </button>
-
-
-                <label>
-
-                    Hva kan bli bedre?
-
-                    <textarea
-                        id="feedbackText"
-                        rows="4">
-                    </textarea>
-
+            <form id="medForm" class="form">
+                <label for="medName">Navn på medisin:
+                    <input id="medName" required placeholder="F.eks. Paracetamol">
                 </label>
-
-
-                <button
-                    class="primary"
-                    onclick="sendFeedback()">
-
-                    Send
-
-                </button>
-
-            </div>
-
+                <label for="medDose">Dosering:
+                    <input id="medDose" required placeholder="F.eks. 500 mg">
+                </label>
+                <label for="medFormType">Form:
+                    <select id="medFormType">
+                        <option>Tablett</option>
+                        <option>Kapsel</option>
+                        <option>Dråper</option>
+                        <option>Inhalator</option>
+                        <option>Annet</option>
+                    </select>
+                </label>
+                <button class="primary" type="submit">Lagre medisin</button>
+            </form>
         </section>
 
+        <section id="schedule" class="screen">
+            <h2>Sett tidsplan for medisin</h2>
+            <div class="calendar">
+                <div class="calendar-head">
+                    <button type="button" aria-label="Forrige dag" onclick="changeDay(-1)">‹</button>
+                    <strong id="calendarDay">I dag</strong>
+                    <button type="button" aria-label="Neste dag" onclick="changeDay(1)">›</button>
+                </div>
+                <div class="days">
+                    <span>Ma</span><span>Ti</span><span>On</span><span>To</span><span>Fr</span><span>Lø</span><span>Sø</span>
+                </div>
+                <div class="time-options">
+                    <button type="button" onclick="selectTime(this, 'Morgen', '08:00')"><strong>Morgen</strong><small>08:00</small></button>
+                    <button type="button" onclick="selectTime(this, 'Ettermiddag', '13:00')"><strong>Ettermiddag</strong><small>13:00</small></button>
+                    <button type="button" onclick="selectTime(this, 'Kveld', '20:00')"><strong>Kveld</strong><small>20:00</small></button>
+                </div>
+                <p id="selectedTime" class="selected-time">Velg en fast tid.</p>
+                <button class="primary" type="button" onclick="saveSchedule()">Lagre tidsplan</button>
+            </div>
+        </section>
+
+        <section id="reminder" class="screen">
+            <div class="reminder-card">
+                <div class="bell">🔔</div>
+                <h2>Medisinvarsel</h2>
+                <p id="reminderText">Det er tid for medisinen din.</p>
+                <button class="primary" type="button" onclick="takeMedicine()">Tatt</button>
+                <button class="secondary" type="button" onclick="skipMedicine()">Utsett</button>
+                <button class="link-btn" type="button" onclick="showScreen('overview')">Mer info</button>
+            </div>
+        </section>
+
+        <section id="confirmation" class="screen">
+            <div class="success-card">
+                <div class="check">✓</div>
+                <h2>Bekreftelse – medisiner</h2>
+                <div id="confirmedMeds"></div>
+                <div class="smile">😊</div>
+                <h3>Medisinlisten er oppdatert.</h3>
+                <button class="primary" type="button" onclick="showScreen('log')">Se logg</button>
+                <button class="secondary" type="button" onclick="showScreen('overview')">Til oversikten</button>
+            </div>
+        </section>
+
+        <section id="log" class="screen">
+            <h2>Min medisinlogg</h2>
+            <div class="week-grid" id="weekGrid"></div>
+            <div class="chart-card">
+                <h3>Eksempel på ukentlig oversikt</h3>
+                <div class="bars">
+                    <i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i>
+                    <i style="height:80%"></i><i style="height:92%"></i><i style="height:85%"></i><i style="height:96%"></i>
+                </div>
+                <div class="chart-labels"><span>Ma</span><span>Ti</span><span>On</span><span>To</span><span>Fr</span><span>Lø</span><span>Sø</span></div>
+            </div>
+            <div id="missedList" class="missed-list"></div>
+        </section>
+
+        <section id="relatives" class="screen">
+            <h2>Del med pårørende</h2>
+            <div class="people">
+                <div class="person">👤</div><div class="line"></div><div class="person">👥</div>
+            </div>
+            <label class="switch-row">Vis medisinlogg
+                <input type="checkbox" checked><span class="switch"></span>
+            </label>
+            <label class="switch-row">Få varsler
+                <input type="checkbox"><span class="switch"></span>
+            </label>
+            <p>Gi dine kjære trygghet.</p>
+            <button class="primary" type="button" onclick="alert('Kontakt er lagt til!')">Legg til kontakt</button>
+        </section>
+
+        <section id="profile" class="screen">
+            <h2>Profil og tilbakemelding</h2>
+            <div class="profile-avatar">👤</div>
+            <label for="userName">Ditt navn
+                <input id="userName" placeholder="Skriv navnet ditt">
+            </label>
+            <div class="feedback">
+                <p>Var det vanskelig i dag?</p>
+                <div class="feedback-buttons">
+                    <button type="button" class="secondary" onclick="feedback('Ja')">Ja</button>
+                    <button type="button" class="secondary" onclick="feedback('Nei')">Nei</button>
+                </div>
+                <label for="feedbackText">Hva kan bli bedre?
+                    <textarea id="feedbackText" rows="4" placeholder="Skriv tilbakemeldingen din her"></textarea>
+                </label>
+                <button class="primary" type="button" onclick="sendFeedback()">Send</button>
+            </div>
+        </section>
     </main>
 
-
-    <!-- Meny nederst -->
-    <nav class="bottom-nav">
-
-        <button onclick="showScreen('overview')">
-            🏠
-            <span>Oversikt</span>
-        </button>
-
-        <button onclick="showScreen('reminder')">
-            🔔
-            <span>Varsel</span>
-        </button>
-
-        <button onclick="showScreen('log')">
-            📊
-            <span>Logg</span>
-        </button>
-
-        <button onclick="showScreen('relatives')">
-            👥
-            <span>Pårørende</span>
-        </button>
-
-        <button onclick="showScreen('profile')">
-            👤
-            <span>Profil</span>
-        </button>
-
+    <nav class="bottom-nav" aria-label="Hovedmeny">
+        <button type="button" onclick="showScreen('overview')">🏠<span>Oversikt</span></button>
+        <button type="button" onclick="showScreen('reminder')">🔔<span>Varsel</span></button>
+        <button type="button" onclick="showScreen('log')">📊<span>Logg</span></button>
+        <button type="button" onclick="showScreen('relatives')">👥<span>Pårørende</span></button>
+        <button type="button" onclick="showScreen('profile')">👤<span>Profil</span></button>
     </nav>
-
 </div>
-
-
-<script src="helsevenn.js"></script>
-
 </body>
 </html>

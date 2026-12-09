@@ -1,516 +1,240 @@
 const state = {
-
     meds: [
-
-        {
-            name: "Paracet",
-            dose: "500 mg",
-            time: "08:00",
-            taken: true
-        },
-
-        {
-            name: "C-vitamin",
-            dose: "1 tablett",
-            time: "08:30",
-            taken: true
-        }
-
+        { name: "Paracet", dose: "500 mg", time: "08:00", taken: true },
+        { name: "C-vitamin", dose: "1 tablett", time: "08:30", taken: true }
     ],
-
     selectedTime: null,
-
     selectedDay: 0,
-
-    feedbackChoice: null
-
+    feedbackChoice: null,
+    lastTaken: null
 };
 
-
-// Bytte side
+// Bytt mellom sidene i appen.
 function showScreen(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
 
-    const screens =
-        document.querySelectorAll(".screen");
-
-    screens.forEach(screen => {
-
+    document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.remove("active");
-
     });
+    target.classList.add("active");
 
-    document
-        .getElementById(id)
-        .classList.add("active");
+    if (id === "overview") renderOverview();
+    if (id === "confirmation") renderConfirmation();
+    if (id === "log") renderLog();
 
-
-    if (id === "overview") {
-
-        renderOverview();
-
-    }
-
-
-    if (id === "confirmation") {
-
-        renderConfirmation();
-
-    }
-
-
-    if (id === "log") {
-
-        renderLog();
-
-    }
-
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-
-// Dagens oversikt
+// Vis dagens medisiner og fremdrift.
 function renderOverview() {
-
-    const list =
-        document.getElementById("todayList");
-
+    const list = document.getElementById("todayList");
     list.innerHTML = "";
 
-
-    state.meds.forEach(med => {
-
-        list.innerHTML += `
-
-            <div class="med-row">
-
-                <div>
-
-                    <strong>
-                        ${med.time} ${med.name}
-                    </strong>
-
-                    <br>
-
-                    <small>
-                        ${med.dose}
-                    </small>
-
-                </div>
-
-                <div class="checkmark">
-
-                    ${med.taken ? "✓" : "○"}
-
-                </div>
-
-            </div>
-
-        `;
-
-    });
-
-
-    const progress =
-        document.getElementById(
-            "weekProgress"
-        );
-
-    progress.innerHTML = "";
-
-
-    const values =
-        [90, 95, 75, 88, 100, 92, 96];
-
-
-    values.forEach(value => {
-
-        progress.innerHTML += `
-
-            <div
-                class="progress-bar"
-                style="height:${value / 2}px">
-            </div>
-
-        `;
-
-    });
-
-
-    const taken =
-        state.meds.filter(
-            med => med.taken
-        ).length;
-
-
-    const percentage =
-        state.meds.length
-            ? Math.round(
-                taken /
-                state.meds.length *
-                100
-              )
-            : 0;
-
-
-    document
-        .getElementById("weekPercent")
-        .textContent =
-        percentage + "%";
-}
-
-
-// Legg til medisin
-document
-    .getElementById("medForm")
-    .addEventListener(
-        "submit",
-        function(event) {
-
-            event.preventDefault();
-
-
-            const name =
-                document
-                .getElementById("medName")
-                .value
-                .trim();
-
-
-            const dose =
-                document
-                .getElementById("medDose")
-                .value
-                .trim();
-
-
-            const form =
-                document
-                .getElementById("medFormType")
-                .value;
-
-
-            state.meds.push({
-
-                name: name,
-
-                dose:
-                    dose +
-                    " · " +
-                    form,
-
-                time: "08:00",
-
-                taken: false
-
-            });
-
-
-            this.reset();
-
-
-            alert(
-                name +
-                " er lagt til."
-            );
-
-
-            showScreen("overview");
-
-        }
-);
-
-
-// Simulert skanning
-function simulateScan() {
-
-    document
-        .getElementById("scanStatus")
-        .textContent =
-        "✓ Skanning simulert – Paracet 500 mg funnet.";
-
-
-    document
-        .getElementById("medName")
-        .value =
-        "Paracet";
-
-
-    document
-        .getElementById("medDose")
-        .value =
-        "500 mg";
-}
-
-
-// Bytte dag
-function changeDay(amount) {
-
-    state.selectedDay += amount;
-
-
-    const labels = [
-        "I går",
-        "I dag",
-        "I morgen"
-    ];
-
-
-    const index =
-        state.selectedDay + 1;
-
-
-    document
-        .getElementById("calendarDay")
-        .textContent =
-        labels[index] ||
-        "Annen dag";
-}
-
-
-// Velge tidspunkt
-function selectTime(
-    button,
-    label,
-    time
-) {
-
-    state.selectedTime = {
-
-        label: label,
-
-        time: time
-
-    };
-
-
-    document
-        .querySelectorAll(
-            ".time-options button"
-        )
-        .forEach(btn => {
-
-            btn.classList.remove(
-                "selected"
-            );
-
+    if (state.meds.length === 0) {
+        list.innerHTML = '<p class="empty-message">Du har ikke lagt til noen medisiner ennå.</p>';
+    } else {
+        state.meds.forEach(med => {
+            const row = document.createElement("div");
+            row.className = "med-row";
+
+            const details = document.createElement("div");
+            const name = document.createElement("strong");
+            name.textContent = `${med.time} ${med.name}`;
+            const dose = document.createElement("small");
+            dose.textContent = med.dose;
+            details.append(name, document.createElement("br"), dose);
+
+            const status = document.createElement("div");
+            status.className = "checkmark";
+            status.textContent = med.taken ? "✓" : "○";
+            status.setAttribute("aria-label", med.taken ? "Tatt" : "Ikke tatt");
+
+            row.append(details, status);
+            list.appendChild(row);
         });
+    }
 
+    const total = state.meds.length;
+    const taken = state.meds.filter(med => med.taken).length;
+    const percentage = total ? Math.round((taken / total) * 100) : 0;
 
-    button.classList.add(
-        "selected"
-    );
+    const progress = document.getElementById("weekProgress");
+    progress.innerHTML = "";
+    [90, 95, 75, 88, 100, 92, 96].forEach(value => {
+        const bar = document.createElement("div");
+        bar.className = "progress-bar";
+        bar.style.height = `${value / 2}px`;
+        progress.appendChild(bar);
+    });
 
-
-    document
-        .getElementById(
-            "selectedTime"
-        )
-        .textContent =
-        `Valgt: ${label} kl. ${time}`;
+    document.getElementById("weekPercent").textContent = `${percentage}%`;
 }
 
+// Legg til en ny medisin.
+document.getElementById("medForm").addEventListener("submit", event => {
+    event.preventDefault();
 
-// Lagre tidsplan
-function saveSchedule() {
+    const name = document.getElementById("medName").value.trim();
+    const dose = document.getElementById("medDose").value.trim();
+    const form = document.getElementById("medFormType").value;
 
-    if (!state.selectedTime) {
-
-        alert(
-            "Velg en tid først."
-        );
-
+    if (!name || !dose) {
+        alert("Fyll inn navn og dosering.");
         return;
     }
 
+    state.meds.push({
+        name,
+        dose: `${dose} · ${form}`,
+        time: "08:00",
+        taken: false
+    });
 
-    if (state.meds.length) {
+    event.target.reset();
+    document.getElementById("scanStatus").textContent = "";
+    alert(`${name} er lagt til.`);
+    showScreen("overview");
+});
 
-        const targetMed = state.meds.find(med => !med.taken) || state.meds[0];
-    if (targetMed) {
-        targetMed.time = state.selectedTime.time;
+// Dette er bare en simulering – den bruker ikke kameraet.
+function simulateScan() {
+    document.getElementById("scanStatus").textContent =
+        "✓ Skanning simulert – Paracet 500 mg funnet.";
+    document.getElementById("medName").value = "Paracet";
+    document.getElementById("medDose").value = "500 mg";
+}
+
+// Bytt dag i tidsplanen.
+function changeDay(amount) {
+    state.selectedDay = Math.max(-1, Math.min(1, state.selectedDay + amount));
+    const labels = ["I går", "I dag", "I morgen"];
+    document.getElementById("calendarDay").textContent = labels[state.selectedDay + 1];
+}
+
+// Velg tidspunkt.
+function selectTime(button, label, time) {
+    state.selectedTime = { label, time };
+
+    document.querySelectorAll(".time-options button").forEach(btn => {
+        btn.classList.remove("selected");
+    });
+    button.classList.add("selected");
+    document.getElementById("selectedTime").textContent = `Valgt: ${label} kl. ${time}`;
+}
+
+// Lagre valgt tidspunkt på neste medisin som ikke er tatt.
+function saveSchedule() {
+    if (!state.selectedTime) {
+        alert("Velg en tid først.");
+        return;
     }
-            state.selectedTime.time;
 
+    const targetMed = state.meds.find(med => !med.taken);
+    if (!targetMed) {
+        alert("Legg til en medisin som ikke allerede er registrert som tatt, før du setter tidspunkt.");
+        return;
     }
 
-
-    alert(
-        `Tidsplan lagret: ` +
-        `${state.selectedTime.label} ` +
-        `kl. ${state.selectedTime.time}`
-    );
-
-
+    targetMed.time = state.selectedTime.time;
+    alert(`Tidsplan lagret for ${targetMed.name}: ${state.selectedTime.label} kl. ${state.selectedTime.time}.`);
     showScreen("overview");
 }
 
-
-// Ta medisin
-// Ta medisin
+// Registrer neste medisin som ikke er tatt.
 function takeMedicine() {
+    const nextMed = state.meds.find(med => !med.taken);
 
-    if (state.meds.length) {
-
-        const nextMed =
-            state.meds.find(med => !med.taken);
-
-        if (nextMed) {
-            nextMed.taken = true;
-        }
-
+    if (!nextMed) {
+        document.getElementById("reminderText").textContent =
+            "Alle medisinene i listen er allerede registrert som tatt.";
+        showScreen("confirmation");
+        return;
     }
 
+    nextMed.taken = true;
+    state.lastTaken = nextMed.name;
     showScreen("confirmation");
-
 }
 
-    
-// Utsett
+// Utsett påminnelsen. Dette er en prototype og lager ikke et ekte varsel.
 function skipMedicine() {
-
-    document
-        .getElementById("reminderText")
-        .textContent =
-        "Påminnelsen er utsatt. Du får et nytt varsel senere.";
-
+    document.getElementById("reminderText").textContent =
+        "Påminnelsen er utsatt. I denne prototypen blir det ikke sendt et nytt automatisk varsel.";
 }
 
-
-// Bekreftelse
+// Vis status for alle medisiner.
 function renderConfirmation() {
+    const box = document.getElementById("confirmedMeds");
+    box.innerHTML = "";
 
-    const box =
-        document
-        .getElementById(
-            "confirmedMeds"
-        );
+    if (state.meds.length === 0) {
+        box.textContent = "Ingen medisiner er lagt til ennå.";
+        return;
+    }
 
+    state.meds.forEach(med => {
+        const item = document.createElement("div");
+        item.className = "confirmed-item";
 
-    box.innerHTML =
-        state.meds.map(
-            med => `
+        const name = document.createElement("span");
+        name.textContent = med.taken ? "Tatt" : "Ikke tatt";
+        const label = document.createElement("strong");
+        label.textContent = med.name;
 
-                <div class="confirmed-item">
-
-                    ✓ ${med.name}
-
-                    <span>
-
-                        ${
-                            med.taken
-                            ? "Tatt"
-                            : "Ikke tatt"
-                        }
-
-                    </span>
-
-                </div>
-
-            `
-        ).join("");
+        item.append(label, name);
+        box.appendChild(item);
+    });
 }
 
-
-// Medisinlogg
+// Vis enkel logg.
 function renderLog() {
+    const grid = document.getElementById("weekGrid");
+    const days = ["Ma", "Ti", "On", "To", "Fr", "Lø", "Sø"];
+    grid.innerHTML = "";
 
-    const grid =
-        document
-        .getElementById(
-            "weekGrid"
-        );
+    days.forEach((day, index) => {
+        const cell = document.createElement("div");
+        cell.className = `week-day${index < 5 ? " done" : ""}`;
+        cell.textContent = `${day} ${index < 5 ? "✓" : "○"}`;
+        grid.appendChild(cell);
+    });
 
+    const missedList = document.getElementById("missedList");
+    missedList.innerHTML = "";
+    const notTaken = state.meds.filter(med => !med.taken);
 
-    const days = [
-        "Mo",
-        "Ti",
-        "On",
-        "To",
-        "Fr",
-        "Sa",
-        "So"
-    ];
-
-
-    grid.innerHTML =
-        days.map(
-            (day, index) => `
-
-                <div
-                    class="week-day
-                    ${
-                        index < 5
-                        ? "done"
-                        : ""
-                    }">
-
-                    ${day}
-
-                    <br>
-
-                    ${
-                        index < 5
-                        ? "✓"
-                        : "○"
-                    }
-
-                </div>
-
-            `
-        ).join("");
-
-
-    document
-        .getElementById(
-            "missedList"
-        )
-        .innerHTML = `
-
-            <div class="missed">
-                ✕ Missed dose – eksempel
-            </div>
-
-            <div class="missed">
-                ✕ Missed dose – eksempel
-            </div>
-
-        `;
+    if (notTaken.length === 0) {
+        missedList.innerHTML = '<p class="empty-message">Ingen medisiner mangler registrering i dag.</p>';
+    } else {
+        notTaken.forEach(med => {
+            const item = document.createElement("div");
+            item.className = "missed";
+            item.textContent = `○ ${med.name} – ikke registrert som tatt`;
+            missedList.appendChild(item);
+        });
+    }
 }
 
-
-// Tilbakemelding
+// Velg tilbakemelding.
 function feedback(choice) {
-
-    state.feedbackChoice =
-        choice;
-
-
-    alert(
-        "Du valgte: " +
-        choice
-    );
+    state.feedbackChoice = choice;
+    alert(`Du valgte: ${choice}`);
 }
 
-
-// Send tilbakemelding
+// Send tilbakemelding.
 function sendFeedback() {
+    const message = document.getElementById("feedbackText").value.trim();
 
-    alert(
-        "Takk for tilbakemeldingen!"
-    );
+    if (!state.feedbackChoice && !message) {
+        alert("Velg Ja eller Nei, eller skriv en tilbakemelding først.");
+        return;
+    }
 
-
-    document
-        .getElementById(
-            "feedbackText"
-        )
-        .value = "";
+    alert("Takk for tilbakemeldingen!");
+    document.getElementById("feedbackText").value = "";
+    state.feedbackChoice = null;
 }
 
-
-// Start appen
+// Start appen når HTML-en er lastet.
 renderOverview();

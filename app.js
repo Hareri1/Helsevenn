@@ -350,19 +350,17 @@ function saveSchedule() {
 
 
 // Ta medisin
+// Ta medisin
 function takeMedicine() {
 
     if (state.meds.length) {
 
-<<<<<<< Updated upstream:app.js
-        const nextMed = state.meds.find(med => !med.taken) || state.meds[0];
-    if (nextMed) {
-        nextMed.taken = true;
-    }
-            true;
-=======
-        state.meds[0].taken = true;
->>>>>>> Stashed changes:helsevenn.js
+        const nextMed =
+            state.meds.find(med => !med.taken);
+
+        if (nextMed) {
+            nextMed.taken = true;
+        }
 
     }
 

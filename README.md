@@ -34,6 +34,13 @@ HelseVenn skal kunne:
 -Ha en enkel og oversiktlig brukerflate,
 -Teknologi.
 
+Oversikt over koden 
+Se dagens medisiner på oversiktssiden med klokkeslett, dosering og status, samt prosentandel tatt
+legge til ny medisin med navn, dosering og form  eller teste en kameraskanning
+velge tidspunkt (morgen, ettermiddag, kveld) og bytte dag i tidsplanen åpne varselvisningen for å markere medisin som tatt eller utsette, og se bekreftelse etterpå
+sjekke loggen for uken og se medisiner som ikke er registrert som tatt
+skru av og på deling med pårørende og sende inn en enkel tilbakemelding fra profilsiden
+
 Prosjektet er laget med:
 
 -HTML,
